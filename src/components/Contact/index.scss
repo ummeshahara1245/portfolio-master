@@ -1,0 +1,153 @@
+.contact-form {
+  width: 100%;
+  margin-top: 20px;
+
+  ul {
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 0;
+      margin: 0;
+      border-radius: 0.5rem;
+      list-style: none;
+      margin-bottom: 10px;
+      opacity: 0;
+      overflow: hidden;
+      display: block;
+      clear: both;
+      position: relative;
+      animation: fadeInUp 2s 2s;
+      animation-fill-mode: forwards;
+    }
+
+    li.half {
+      width: 49%;
+      margin-left: 2%;
+      float: left;
+      clear: none;
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  input[type='text'],
+  input[type='email'] {
+    width: 100%;
+    border: 0;
+    background: #353535; // এটি আপনার ইনপুট ফিল্ডের কালার
+    height: 50px;
+    font-size: 16px;
+    color: #fff;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border-radius: 4px;
+  }
+
+  textarea {
+    width: 100%;
+    border: 0;
+    background: #353535;
+    height: 50px;
+    font-size: 16px;
+    color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    min-height: 150px;
+    border-radius: 4px;
+  }
+
+  .flat-button {
+    color: #ff4500;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    padding: 8px 10px;
+    border: 1px solid #ff4500;
+    border-radius: 4px;
+    background: transparent;
+    text-transform: uppercase;
+    float: right;
+    text-align: center;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      cursor: pointer;
+      background-color: #ff4500;
+      color: #000;
+    }
+
+    // বাটন ডিজেবলড অবস্থায় কেমন দেখাবে (এটি নতুন যোগ করা হয়েছে)
+    &:disabled {
+      border-color: #555;
+      color: #555;
+      cursor: not-allowed;
+      background: transparent;
+      opacity: 0.5;
+    }
+  }
+}
+
+.map-wrap {
+  position: relative;
+  background: rgba(8, 253, 216, 0.1);
+  float: right;
+  width: 53%;
+  height: 115%;
+  margin-top: -3%;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #ffffff !important; // কালো থেকে সাদা করে দিন, যাতে ম্যাপ লোড হচ্ছে কিনা বোঝা যায়
+  z-index: 1;
+}
+
+.info-map {
+  position: absolute;
+  background: #000;
+  top: 50px; // একটু নিচে নামানো হয়েছে যাতে দেখতে সুবিধা হয়
+  left: 20px;
+  z-index: 999; // এটি অবশ্যই ম্যাপের ওপরে থাকতে হবে
+  width: auto;
+  min-width: 200px;
+  padding: 20px;
+  color: #fff;
+  font-family: 'Helvetica';
+  font-size: 17px;
+  font-weight: 300;
+  opacity: 0;
+  border-radius: 0.5rem;
+  animation: fadeIn 1s 1.5s forwards;
+
+  span {
+    display: block; // ইমেইলকে নিচের লাইনে নেওয়ার জন্য
+    font-size: 14px;
+    color: #ffd700;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-page {
+
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-form {
+    width: 100%;
+    margin-right: 10px;
+
+  }
+
+  .map-wrap {
+    display: none
+  }
+}
